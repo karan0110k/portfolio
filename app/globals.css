@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #020617;        /* slate-950 */
+  --bg-soft: #020617;
+  --fg: #e5e7eb;        /* gray-200 */
+  --accent: #38bdf8;    /* sky-400 */
+  --accent-soft: #0f172a; /* slate-900 */
+  --card: #020617;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+/* smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+.section-padding {
+  @apply py-16 md:py-24;
+}
+
+.section-title {
+  @apply text-2xl md:text-3xl font-semibold mb-6 md:mb-8;
+}
+
+.glass-card {
+  @apply rounded-3xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-lg shadow-xl;
+}
