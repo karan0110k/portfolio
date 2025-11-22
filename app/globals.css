@@ -2,32 +2,227 @@
 @tailwind components;
 @tailwind utilities;
 
+/* --- DESIGN TOKENS --- */
 :root {
-  --bg: #020617;        /* slate-950 */
-  --bg-soft: #020617;
-  --fg: #e5e7eb;        /* gray-200 */
-  --accent: #38bdf8;    /* sky-400 */
-  --accent-soft: #0f172a; /* slate-900 */
-  --card: #020617;
+  --bg: #0f172a; /* slate-950 */
+  --text: #e2e8f0; /* slate-200 */
+  --muted: #94a3b8; /* slate-400 */
+  --accent: #38bdf8; /* sky-400/500 */
+  --accent-strong: #0ea5e9; /* sky-500 */
 }
 
-body {
-  @apply bg-slate-950 text-slate-100 antialiased;
-}
-
-/* smooth scroll */
+/* --- GLOBAL STYLES --- */
 html {
+  /* Ensure smooth scroll behavior */
   scroll-behavior: smooth;
 }
 
+body {
+  /* Setting deep background and high contrast text */
+  @apply bg-slate-950 text-slate-200 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* --- UTILITY CLASSES --- */
+
+/* Consistent maximum width for content */
+.content-max-width {
+  @apply mx-auto max-w-6xl;
+}
+
+/* Consistent padding for all sections */
 .section-padding {
-  @apply py-16 md:py-24;
+  @apply py-20 md:py-28 px-4; /* Increased padding for more breathing room */
 }
 
+/* Section Heading Style - More impactful */
 .section-title {
-  @apply text-2xl md:text-3xl font-semibold mb-6 md:mb-8;
+  @apply text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-14 md:mb-16 
+    text-slate-50 relative; /* Positioning for possible ::after elements */
 }
 
+/* Section subtitle for consistent small lead text */
+.section-subtitle {
+  @apply max-w-2xl mx-auto text-center text-sm md:text-base text-slate-400 mb-8 md:mb-10;
+}
+
+/* --- CARD & EFFECT STYLES --- */
+
+/* The Main Glass Card Style - Premium Look */
 .glass-card {
-  @apply rounded-3xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-lg shadow-xl;
+  @apply rounded-xl border border-slate-800 bg-slate-900/50 backdrop-blur-lg 
+    shadow-2xl shadow-slate-900/70 transition-all duration-500 ease-in-out;
+}
+
+/* Premium Hover Effect: strong lift and subtle border/shadow change */
+.glass-card:hover {
+  @apply border-sky-600/60 shadow-sky-500/15 translate-y-[-4px]; 
+}
+
+.card-title {
+  @apply text-xl md:text-2xl font-bold text-slate-100 leading-tight; /* Neutral, modern heading */
+}
+
+/* Specific Style for Profile Card in Hero - More distinct */
+.profile-card {
+  @apply rounded-3xl border border-slate-700 bg-slate-900/80 backdrop-blur-xl 
+    shadow-2xl shadow-slate-900/80 p-8 flex flex-col items-center max-w-xs 
+    transition-all duration-300;
+}
+
+.detail-item {
+  @apply flex items-center justify-between rounded-xl bg-slate-800/90 px-4 py-2.5 
+    text-sm font-medium border border-slate-800/80;
+}
+
+/* --- NAVIGATION & HEADER STYLES --- */
+
+.navbar-blur {
+  @apply border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl;
+}
+
+.nav-item {
+  @apply text-slate-300 text-sm font-medium transition hover:text-sky-400 hover:scale-105;
+}
+
+/* --- BUTTON & LINK STYLES --- */
+
+.btn-primary {
+  @apply rounded-full bg-sky-500 text-slate-950 px-6 py-2.5 text-sm font-bold 
+    shadow-lg shadow-sky-500/50 transition hover:bg-sky-400 hover:shadow-sky-500/80 
+    transform hover:scale-[1.02];
+}
+
+.btn-secondary {
+  @apply rounded-full border-2 border-sky-500/70 bg-sky-500/10 px-6 py-2.5 text-sm 
+    font-medium text-sky-300 transition hover:bg-sky-500/20 hover:text-sky-100;
+}
+
+.btn-outline {
+  @apply rounded-full border border-slate-700 px-6 py-2.5 text-sm font-medium 
+    text-slate-200 transition hover:border-sky-500 hover:text-sky-300 hover:bg-slate-800/50;
+}
+
+/* Social Link style for Contact section - Cleaner, more visible */
+.social-link {
+  @apply flex items-center gap-2 rounded-lg bg-slate-800/90 px-4 py-2 text-sm 
+    text-slate-200 transition-colors hover:bg-slate-700/80 hover:text-sky-300;
+}
+
+/* --- CONTENT STYLES --- */
+
+/* Tag/Pill Style for Skills - Bolder look */
+.skill-tag {
+  @apply rounded-full px-3.5 py-1.5 text-xs bg-slate-800/90 text-slate-300 
+    font-medium border border-slate-700 transition-colors hover:bg-sky-900/50 hover:text-sky-200;
+}
+
+/* Info Tags in Hero section - More robust */
+.info-tag {
+  @apply flex items-center rounded-xl bg-slate-900/90 px-4 py-2 text-xs text-slate-400 
+    border border-slate-700 font-semibold;
+}
+
+/* Experience Timeline Indicator - Clean and clear vertical line */
+.timeline-card {
+  @apply relative border-l-4 border-l-sky-500/70 pl-6 md:pl-8 transition;
+}
+
+/* Timeline dot to emphasize entries */
+.timeline-dot {
+  @apply absolute -left-2 top-5 h-3 w-3 rounded-full bg-sky-400 shadow-md shadow-sky-400/40;
+}
+
+/* Gradient Text for Emphasis - Stronger, sharper gradient */
+.glow-text {
+  background: linear-gradient(90deg, #00bfff, #4a00e0); /* Brighter blue to deep indigo */
+  -webkit-background-clip: text;
+  color: transparent;
+  /* Stronger text shadow for a noticeable glow */
+  text-shadow: 0 0 15px rgba(0, 191, 255, 0.25); 
+}
+
+/* Eyebrow label style */
+.eyebrow {
+  @apply text-xs uppercase tracking-widest text-slate-400;
+}
+
+/* Divider utility for subtle separators */
+.divider {
+  @apply border-t border-slate-800/60 my-6;
+}
+
+/* Footer Style */
+.footer {
+  @apply text-center text-xs text-slate-500 py-8 mt-16 border-t border-slate-800/50;
+}
+
+/* Responsive auto grid used in sections */
+.auto-grid {
+  @apply grid gap-6 md:gap-8 sm:grid-cols-2 xl:grid-cols-3;
+}
+
+/* Contact detail grouping */
+.contact-detail-group {
+  @apply space-y-1 md:space-y-2;
+}
+
+/* Subtle load-in animation for cards */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+/* Respect users preferring reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+  }
+}
+
+/* Small floated profile frame with rounded shape for text wrap */
+.profile-float-frame {
+  @apply float-left w-20 h-20 sm:w-24 sm:h-24 mr-4 md:mr-6 mb-2 rounded-2xl border border-sky-400/40 overflow-hidden shadow-xl shadow-sky-500/10;
+  shape-outside: inset(0 round 1rem);
+  -webkit-shape-outside: inset(0 round 1rem);
+}
+
+/* Better focus outlines for accessibility */
+a:focus-visible, button:focus-visible {
+  @apply outline-none ring-2 ring-sky-400/70 ring-offset-2 ring-offset-slate-950;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  white-space: normal;
+  @apply px-3 py-2 rounded-md bg-sky-900/40 text-slate-100;
+}
+
+/* MOBILE FIXES */
+@media (max-width: 768px) {
+  .section-padding {
+    @apply py-16;
+  }
+  .section-title {
+    @apply mb-12 text-4xl;
+  }
 }
